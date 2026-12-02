@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daftar Remidi Siswa - SMK Sukawati Sragen</title>
+    <title>Daftar Remedial Siswa - SMK Sukawati Sragen</title>
 
     <!-- Tailwind CSS (with Typography Plugin for Markdown) -->
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
@@ -107,7 +107,7 @@
                     <i class="ph-fill ph-graduation-cap text-2xl"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-[17px] leading-tight">Daftar Remidi Siswa</h1>
+                    <h1 class="font-bold text-[17px] leading-tight">Daftar Remedial Siswa</h1>
                     <p class="text-[11px] font-medium text-gray-500 dark:text-gray-400">SMK Sukawati Sragen</p>
                 </div>
             </div>
@@ -314,7 +314,7 @@
                 let statusBadge, cardClass, avatarClass, btnClass, nameClass, classTextClass;
 
                 if (student.isAllDone) {
-                    // Tampilan jika SUDAH SELESAI atau TIDAK ADA REMIDI
+                    // Tampilan jika SUDAH SELESAI atau TIDAK ADA REMEDIAL
                     cardClass = 'bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-700/50 shadow-sm';
                     statusBadge = `
                         <div class="flex items-center gap-1.5 bg-green-500 text-white px-3 py-1.5 rounded-full shadow-sm">
@@ -332,7 +332,7 @@
                     statusBadge = `
                         <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700">
                             <i class="ph-fill ph-clock text-base"></i>
-                            <span class="text-[11px] font-bold tracking-wide">REMIDI</span>
+                            <span class="text-[11px] font-bold tracking-wide">REMEDIAL</span>
                         </div>
                     `;
                     avatarClass = 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
@@ -363,7 +363,7 @@
                     <div class="mt-auto pt-2">
                         <button onclick="openModal(${student.id})" class="w-full flex items-center justify-center gap-2 font-semibold py-2.5 px-4 rounded-xl text-[13px] border ${btnClass}">
                             <i class="ph ph-list-dashes text-lg"></i>
-                            Lihat Mapel Remidi
+                            Lihat Mapel Remedial
                         </button>
                     </div>
                 `;
@@ -419,7 +419,7 @@
                 modalBadge.textContent = student.tasks.length === 0 ? 'Tuntas' : 'Selesai';
                 modalBadge.className = 'text-[11px] font-bold px-2 py-1 rounded-md bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 uppercase tracking-wider';
             } else {
-                modalBadge.textContent = 'Remidi';
+                modalBadge.textContent = 'Remedial';
                 modalBadge.className = 'text-[11px] font-bold px-2 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 uppercase tracking-wider';
             }
 
@@ -448,14 +448,14 @@
                         <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4">
                             <i class="ph-fill ph-confetti text-4xl text-green-500"></i>
                         </div>
-                        <h3 class="font-bold text-xl text-gray-900 dark:text-white mb-2">Yeay! Tidak ada remidi!</h3>
+                        <h3 class="font-bold text-xl text-gray-900 dark:text-white mb-2">Yeay! Tidak ada remedial!</h3>
                         <p class="text-sm text-gray-500 dark:text-gray-400">Siswa ini telah menuntaskan semua mata pelajaran.</p>
                     </div>
                 `;
                 return;
             }
 
-            let html = '<p class="text-sm text-gray-600 dark:text-gray-400 mb-2 font-medium">Daftar Mata Pelajaran Remidi:</p>';
+            let html = '<p class="text-sm text-gray-600 dark:text-gray-400 mb-2 font-medium">Daftar Mata Pelajaran Remedial:</p>';
             
             student.tasks.forEach(task => {
                 const statusColor = task.isDone 
@@ -582,7 +582,7 @@
                         const taskCode = (row.tugas_remidi || row.KODE_TUGAS || '').trim();
                         const statusText = (row.status_pengerjaan || row['STATUS PENGERJAAN'] || '').toUpperCase().trim();
                         
-                        // Kita anggap jika tidak ada mapel, berarti tidak ada remidi (atau baris kosong)
+                        // Kita anggap jika tidak ada mapel, berarti tidak ada remedial (atau baris kosong)
                         if (mapel && mapel !== '-' && mapel.toLowerCase() !== 'tidak ada') {
                             let isDone = statusText === 'SELESAI' || statusText.includes('SUDAH');
                             studentMap.get(key).tasks.push({
